@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InterviewAI | Practice & Improve</title>
+
+    <meta name="description"
+          content="Practice interviews with your personal AI interview coach.">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <span class="logo-icon">✦</span>
+            Interview<span class="logo-purple">AI</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#chatbot">Practise</a>
+            <a href="#features">Features</a>
+        </div>
+
+        <a href="#chatbot" class="nav-button">
+            Start Practising →
+        </a>
+    </nav>
+
+
+    <!-- Welcome Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-badge">
+            <span>✦</span>
+            AI-POWERED INTERVIEW PRACTICE
+        </div>
+
+        <h1>
+            Practice Interviews.<br>
+            <span>Build Confidence.</span>
+        </h1>
+
+        <p class="hero-description">
+            Prepare for your next interview with your personal AI
+            interviewer. Practise questions, improve your answers,
+            and build confidence one conversation at a time.
+        </p>
+
+        <a href="#chatbot" class="primary-button">
+            Start Practising
+            <span>↓</span>
+        </a>
+
+        <p class="hero-note">
+            <span class="status-dot"></span>
+            Your personal interview practice partner is ready
+        </p>
+
+    </section>
+
+
+    <!-- Chatbot Section -->
+    <section class="chat-section" id="chatbot">
+
+        <div class="section-heading">
+            <span class="eyebrow">YOUR PRACTICE PARTNER</span>
+
+            <h2>Your AI Interviewer</h2>
+
+            <p>
+                Say hello, ask questions, and practise at your own pace.
+            </p>
+        </div>
+
+
+        <!-- Chatbot Card -->
+        <div class="chat-card">
+
+            <!-- Chat Header -->
+            <div class="chat-header">
+
+                <div class="bot-avatar">✦</div>
+
+                <div class="bot-details">
+                    <h3>InterviewAI Assistant</h3>
+                    <p>
+                        <span class="status-dot"></span>
+                        Your personal interview coach
+                    </p>
+                </div>
+
+                <div class="online-badge">
+                    <span></span>
+                    Online
+                </div>
+
+            </div>
+
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="chatMessages"
+                 aria-live="polite" aria-label="Chat conversation">
+
+                <!-- Initial welcome message -->
+                <div class="message-row bot-row">
+
+                    <div class="small-avatar">✦</div>
+
+                    <div class="message-content">
+
+                        <span class="message-sender">InterviewAI</span>
+
+                        <div class="message bot-message">
+                            Hi there! 👋 Welcome to InterviewAI!
+
+                            I'm here to help you prepare for interviews
+                            and become more confident.
+
+                            You can practise technical questions,
+                            HR interviews, or prepare for a specific
+                            job role.
+
+                            What would you like to practise today?
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Quick Suggestions -->
+            <div class="quick-prompts">
+
+                <span>Try asking</span>
+
+                <button type="button" class="prompt-chip"
+                        data-message="Help me practise Python interview questions">
+                    Python
+                </button>
+
+                <button type="button" class="prompt-chip"
+                        data-message="Start an HR interview with me">
+                    HR Interview
+                </button>
+
+                <button type="button" class="prompt-chip"
+                        data-message="Help me prepare for a software developer interview">
+                    Software Developer
+                </button>
+
+            </div>
+
+
+            <!-- Message Input -->
+            <form class="chat-input-area" id="chatForm">
+
+                <input
+                    type="text"
+                    id="userInput"
+                    name="message"
+                    placeholder="Type your message here..."
+                    autocomplete="off"
+                    aria-label="Type your message"
+                    required
+                >
+
+                <button type="submit" id="sendButton">
+                    Send
+                    <span class="send-icon">↑</span>
+                </button>
+
+            </form>
+
+
+            <!-- Chat Footer -->
+            <div class="chat-footer">
+                <span>✦</span>
+                Powered by AI
+                <span class="footer-separator">•</span>
+                Practice makes progress
+            </div>
+
+        </div>
+
+        <p class="privacy-note">
+            Take your time. This is a practice space to learn and improve.
+        </p>
+
+    </section>
+
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+
+        <div class="section-heading">
+            <span class="eyebrow">WHAT YOU CAN DO</span>
+
+            <h2>Practise Smarter</h2>
+
+            <p>
+                Everything you need to prepare for your next interview.
+            </p>
+        </div>
+
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon purple-icon">💬</div>
+
+                <h3>AI Interview Practice</h3>
+
+                <p>
+                    Chat with an AI assistant and practise answering
+                    common interview questions.
+                </p>
+            </div>
+
+
+            <div class="feature-card">
+                <div class="feature-icon blue-icon">💻</div>
+
+                <h3>Technical Preparation</h3>
+
+                <p>
+                    Revise programming concepts, data structures,
+                    and other technical interview topics.
+                </p>
+            </div>
+
+
+            <div class="feature-card">
+                <div class="feature-icon green-icon">🎯</div>
+
+                <h3>Build Confidence</h3>
+
+                <p>
+                    Improve your answers, learn how to explain your
+                    skills, and prepare for real interviews.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">✦</span>
+            Interview<span class="logo-purple">AI</span>
+        </a>
+
+        <p>
+            Your journey to interview confidence starts here.
+        </p>
+
+        <p>© 2026 InterviewAI</p>
+
+    </footer>
+
+
+    <!-- Chatbot JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
