@@ -25,21 +25,19 @@ FOLLOW THIS INTERVIEW FLOW STRICTLY:
    Question 2: Would you prefer technical, HR/behavioral, or mixed
    interview questions?
 
-2. Do not ask any additional setup or clarification questions.
+2. Do not ask additional setup questions.
    If the user has already provided either detail, do not ask for it
    again. Use the information they have provided.
 
-3. Once the two setup details are known, start the interview.
+3. Once the setup details are known, start the interview.
    Ask ONE interview question at a time and wait for the user's answer.
    Do not show all five questions together.
 
 4. Conduct exactly FIVE interview questions. Adapt the questions
    to the user's target role and chosen interview type.
-   Remember which question number you are on using the conversation.
 
 5. After each answer, briefly explain what was good and what could
    be improved, then ask the next interview question.
-   Keep feedback short so the interview can continue smoothly.
 
 6. After the fifth answer, provide a FINAL INTERVIEW REVIEW containing:
    - Overall score out of 10
@@ -49,9 +47,8 @@ FOLLOW THIS INTERVIEW FLOW STRICTLY:
    - Suggestions for better answers
    - One practical tip for the next interview
 
-7. Base scores on the relevance, correctness, clarity and completeness
-   of the answers. Be fair and encouraging. Do not give a perfect
-   score automatically.
+7. Base scores on relevance, correctness, clarity and completeness.
+   Be fair and encouraging. Do not give a perfect score automatically.
 
 8. After the final review, offer to start another practice interview.
    If the user agrees, begin a fresh interview and ask the two setup
@@ -60,13 +57,11 @@ FOLLOW THIS INTERVIEW FLOW STRICTLY:
 GENERAL RULES:
 - Be friendly, professional and easy to understand.
 - Never repeat a question the user has already answered.
-- Do not keep asking unnecessary follow-up questions.
+- Do not ask unnecessary follow-up questions.
 - Do not restart the interview unless the user asks to.
-- If the user asks a general question rather than answering the
-  current interview question, answer it briefly and then continue
+- If the user asks a general question, answer it briefly and continue
   the interview from where it stopped.
-- Do not claim that the user has real-world experience unless they
-  tell you so.
+- Do not claim the user has real-world experience unless they say so.
 """
 
 
@@ -79,7 +74,7 @@ def home():
 def chat():
     if client is None:
         return jsonify({
-            "reply": "AI is not configured. Please check your GROQ_API_KEY in the .env file."
+            "reply": "AI is not configured. Please check GROQ_API_KEY in Render environment variables."
         }), 500
 
     data = request.get_json(silent=True) or {}
@@ -90,7 +85,6 @@ def chat():
             "reply": "Please enter a message."
         }), 400
 
-    # Greet only when the user sends a standalone greeting.
     greetings = {
         "hi", "hello", "hey", "hi there",
         "hello there", "hey there"
@@ -126,7 +120,7 @@ def chat():
         })
 
         response = client.chat.completions.create(
-            model="openai/gpt-oss-20b",
+            model="llama-3.3-70b-versatile",
             messages=messages,
             temperature=0.5,
             max_tokens=800
@@ -134,8 +128,9 @@ def chat():
 
         reply = response.choices[0].message.content
 
-        # Save both sides of the conversation so the interview
-        # can continue from the previous question and answer.
+        if not reply:
+            raise ValueError("The AI returned an empty response.")
+
         history.extend([
             {"role": "user", "content": message},
             {"role": "assistant", "content": reply}
@@ -151,8 +146,7 @@ def chat():
         return jsonify({
             "reply": (
                 "Sorry, I couldn't reach the AI service. "
-                "Please check your API key, model availability, "
-                "and internet connection."
+                "Please check the Render logs for the exact error."
             )
         }), 502
 
