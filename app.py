@@ -120,7 +120,7 @@ def chat():
         })
 
         response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="qwen/qwen3.8-27b",
             messages=messages,
             temperature=0.5,
             max_tokens=800
